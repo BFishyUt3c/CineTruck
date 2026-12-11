@@ -8,10 +8,6 @@
 Plataforma de cine construida con **arquitectura de microservicios**: usuarios, películas, foro y
 un cuarto servicio, orquestados con `docker-compose` y con un frontend desplegado en la nube.
 
-> ⚠️ **Nota de seguridad:** el repositorio contuvo un archivo `.env` con credenciales
-> (`MS1_PASSWORD`). Antes de compartir este repo públicamente, elimínalo del historial, rotura la
-> contraseña y usa `.env.example`. Ver [SEGURIDAD.md](./SEGURIDAD.md).
-
 ## 🏗️ Arquitectura
 
 ```
@@ -70,3 +66,7 @@ docker compose up --build
 # Windows (PowerShell)
 powershell -File seed-all.ps1
 ```
+## Estado del proyecto
+
+El despliegue ya no está activo debido a la desactivación de la cuenta académica de AWS, pero el código sigue disponible y los microservicios se pueden ejecutar localmente con Docker Compose. 
+
