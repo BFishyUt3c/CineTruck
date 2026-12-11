@@ -1,55 +1,32 @@
-# CineTruck
+# CineTrack 🎬 | Proyecto académico de Cloud Computing (UTEC)
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript)](https://www.typescriptlang.org/)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker)](https://www.docker.com/)
-[![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonaws)](https://aws.amazon.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb)](https://www.mongodb.com/)
+Plataforma web para registrar películas vistas, escribir reseñas y participar en foros de cine. Construida con **arquitectura de 5 microservicios** (usuarios, películas, foros, orquestador y analítica), contenedores Docker y desplegada en AWS.
 
-Plataforma de cine construida con **arquitectura de microservicios**: usuarios, películas, foro y
-un cuarto servicio, orquestados con `docker-compose` y con un frontend desplegado en la nube.
+## 1. Diagrama Arquitectura de Solución 
+<p align="center">
+  <img width="300" alt="Tradicional vs digital" src="https://github.com/user-attachments/assets/f7350491-79c4-4dca-8fa6-246b15c8c232" />
+</p>
 
-## 🏗️ Arquitectura
+## 2. Funcionalidades
 
-```
-┌────────────────┐
-│  Frontend      │  frontend-cloud/
-│  (TypeScript)  │
-└───────┬────────┘
-        │ HTTP
-┌───────▼───────────────────────────────────┐
-│            docker-compose.yml              │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐   │
-│  │ Usuario  │ │ Películas│ │  Foro    │   │
-│  │  (MS1)   │ │  (MS2)   │ │  (MS3)   │   │
-│  └────┬─────┘ └────┬─────┘ └────┬─────┘   │
-│       └────────────┼────────────┘         │
-│              ┌─────▼─────┐                │
-│              │    MS4    │                │
-│              └───────────┘                │
-└────────────────────────────────────────────┘
-```
+- Registro, autenticación (Basic Auth), roles y películas vistas (MS1).
+- Catálogo de películas, actores, directores, géneros y reseñas (MS2).
+- Foros con hilos, publicaciones y chat en tiempo real con WebSockets (MS3).
+- Orquestador que combina la información de MS1, MS2 y MS3 (MS4).
+- Estadísticas analíticas con consultas SQL en AWS Athena (MS5).
+- Ingesta de datos hacia S3 y catálogo con AWS Glue.
+- Generación de datos de prueba (20 000 usuarios y 20 000 películas).
 
-## ✨ Funcionalidades
+## 3. Stack
 
-- Autenticación y gestión de usuarios (MS1).
-- Catálogo y consulta de películas (MS2).
-- Foro de comentarios/reseñas (MS3).
-- Servicio complementario (MS4).
-- Orquestación de contenedores con Docker Compose.
-- Scripts de sembrado de datos (`seed-all.sh` / `seed-all.ps1`).
-- Despliegue de frontend en la nube.
-
-## 🛠️ Stack
-
-- **Lenguaje:** TypeScript
-- **Arquitectura:** microservicios + APIs REST
+- **Frontend:** React + Vite
+- **Backend:** Python (FastAPI), JavaScript (Node.js, Fastify), Java (Spring Boot)
+- **Bases de datos:** PostgreSQL, MySQL, MongoDB
 - **Contenedores:** Docker, Docker Compose
-- **Base de datos:** MongoDB
-- **Cloud:** AWS (despliegue del frontend y servicios)
-- **Variables de entorno:** `.env` (plantilla recomendada: `.env.example`)
+- **AWS:** EC2, Application Load Balancer, API Gateway, Amplify, S3, Glue, Athena
+- **Arquitectura:** microservicios con APIs REST
 
-## 🚀 Ejecutar
-
+## 4. Ejecutar
 ```bash
 # Clonar
 git clone https://github.com/BFishyUt3c/CineTruck.git
@@ -66,7 +43,7 @@ docker compose up --build
 # Windows (PowerShell)
 powershell -File seed-all.ps1
 ```
-## Estado del proyecto
+## 5. Estado del proyecto
 
 El despliegue ya no está activo debido a la desactivación de la cuenta académica de AWS, pero el código sigue disponible y los microservicios se pueden ejecutar localmente con Docker Compose. 
 
